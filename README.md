@@ -1,1 +1,1 @@
-# User app - main
+# User app
