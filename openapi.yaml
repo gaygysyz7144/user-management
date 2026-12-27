@@ -1,0 +1,28 @@
+openapi: 3.0.3
+info: { title: User API, version: 1.0.0 }
+servers: [ { url: http://localhost:8081 } ]
+paths:
+  /api/users:
+    get: { summary: List users, responses: { '200': { description: OK } } }
+    post:
+      summary: Create user
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/User' } } } }
+      responses: { '201': { description: Created }, '400': { description: Invalid input } }
+  /api/users/{id}:
+    parameters: [ { name: id, in: path, required: true, schema: { type: integer } } ]
+    get: { summary: Get user, responses: { '200': { description: OK }, '404': { description: Not found } } }
+    put:
+      summary: Update user
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/User' } } } }
+      responses: { '200': { description: OK }, '400': { description: Invalid input }, '404': { description: Not found } }
+    delete: { summary: Delete user, responses: { '204': { description: Deleted }, '404': { description: Not found } } }
+components:
+  schemas:
+    User:
+      type: object
+      required: [username, email]
+      properties:
+        id: { type: integer, readOnly: true }
+        username: { type: string, maxLength: 50 }
+        email: { type: string, format: email, maxLength: 100 }
+        age: { type: integer, minimum: 0, maximum: 150 }
